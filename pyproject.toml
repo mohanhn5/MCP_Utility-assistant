@@ -1,0 +1,17 @@
+[project]
+name = "mcp-utility-assistant"
+version = "0.1.0"
+description = "MCP client-server project using Ollama as the local LLM"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "agent-framework-core>=1.8.1",
+    "agent-framework-devui>=1.0.0b260528",
+    "fastmcp>=3.2.4",
+    "ollama>=0.4.0",
+    "httpx>=0.27.0",
+    "agent-framework-ollama>=1.0.0b260521",
+]
+
+[tool.uv]
+package=false
