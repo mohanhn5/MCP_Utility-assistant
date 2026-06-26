@@ -36,3 +36,4 @@ AGENT_INSTRUCTIONS = (
 DEVUI_HOST = os.environ.get("DEVUI_HOST", "127.0.0.1")
 DEVUI_PORT = int(os.environ.get("DEVUI_PORT", "8001"))
 DEVUI_AUTO_OPEN = True
+DEVUI_AUTH_ENABLED = False

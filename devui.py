@@ -53,6 +53,7 @@ def main():
         port=config.DEVUI_PORT,
         host=config.DEVUI_HOST,
         auto_open=config.DEVUI_AUTO_OPEN,
+        auth_enabled=config.DEVUI_AUTH_ENABLED,
     )
 
 
