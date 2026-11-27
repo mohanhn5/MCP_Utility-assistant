@@ -72,15 +72,17 @@ async def convert_currency(amount: float, from_currency: str, to_currency: str) 
         from_currency: 3-letter currency code to convert FROM, e.g. 'USD'
         to_currency: 3-letter currency code to convert TO, e.g. 'EUR'
     """
-    async with httpx.AsyncClient(timeout=10.0) as client:
+    async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
         resp = await client.get(
-            "https://api.frankfurter.app/latest",
+            "https://api.frankfurter.dev/v1/latest",
             params={
                 "amount": amount,
                 "from": from_currency.upper(),
                 "to": to_currency.upper(),
             },
         )
+        if resp.status_code != 200:
+            return f"Currency API error (status {resp.status_code}). Check the currency codes."
         data = resp.json()
         rates = data.get("rates", {})
         converted = rates.get(to_currency.upper())
